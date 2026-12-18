@@ -19,3 +19,10 @@ def compute_loss(A, y):
     A = np.clip(A, eps, 1 - eps)   # (m, 1)
     loss = -np.mean(y * np.log(A) + (1 - y) * np.log(1 - A))
     return loss
+
+def backward(X, A, y):
+    m = X.shape[0]
+    dZ = (A - y) / m          # (m, 1)
+    dW = X.T @ dZ             # (4, m) @ (m, 1) -> (4, 1)
+    db = np.sum(dZ, keepdims=True)  # (1, 1)
+    return dW, db
